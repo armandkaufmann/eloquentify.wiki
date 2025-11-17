@@ -98,3 +98,19 @@ const users = await Query.from('users')
         .groupBy('status')
         .get();
 ```
+
+> ⚠️ Raw statements will be injected into the query as strings, so you should be extremely careful to avoid creating SQL injection vulnerabilities.
+
+### Raw Methods
+
+Instead of using the `Query.raw` method, you may also use the following methods to insert a raw expression into various parts of your query. Remember, Eloquentify cannot guarantee that any query using raw expressions is protected against SQL injection vulnerabilities.
+
+### `selectRaw`
+
+The `selectRaw` method can be used in place of `select(Query.raw(/* ... */))`. This method accepts an optional array of bindings as its second argument:
+
+```JS
+const orders = await Query.from('orders')
+        .selectRaw('price * ? as price_with_tax', [1.0825])
+        .get();
+```
