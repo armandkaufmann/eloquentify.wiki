@@ -47,3 +47,37 @@ const users = await Query.from('users').count();
 
 const price = await Query.from('orders').max('price');
 ```
+
+Of course, you may combine these methods with other clauses to fine-tune how your aggregate value is calculated:
+
+```JS
+const price = await Query.from('orders').where('finalized', 1).avg('price');
+```
+
+***
+
+# Select Statements
+
+### Specifying a Select Clause
+
+You may not always want to select all columns from a database table. Using the `select` method, you can specify a custom "select" clause for the query:
+
+```JS
+import {Query} from "eloquentify";
+
+const users = await Query.from('users').select('name', Query.raw('email as user_email'))).get();
+```
+
+The `distinct` method allows you to force the query to return distinct results:
+
+```JS
+const users = await Query.from('users').distinct().get();
+```
+
+If you already have a query builder instance and you wish to add a column to its existing select clause, you may use the same `select` method:
+
+```JS
+const query = Query.select('name');
+
+const users = await query.select('age')->get();
+```
