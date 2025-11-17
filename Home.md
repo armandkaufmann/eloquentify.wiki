@@ -1,3 +1,3 @@
 Welcome to the eloquentify wiki!
 
-links will be here
+- [API Documentation](https://github.com/armandkaufmann/eloquentify/wiki/API-Documentation)
