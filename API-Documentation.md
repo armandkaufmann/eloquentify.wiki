@@ -1,6 +1,6 @@
 # Running Database Queries
 
-## Retrieving All Rows From a Table
+### Retrieving All Rows From a Table
 
 You may use the `from` method provided by the `Eloquentify\Query` to begin a query. The `from` method returns a fluent query builder instance for the given table, allowing you to chain more constraints onto the query and then finally retrieve the results of the query using the `get` method:
 
@@ -20,7 +20,7 @@ const users = await Query.from('users').get();
 users.map((user) => console.log(user.name))
 ```
 
-## Retrieving a Single Row / Column From a Table
+### Retrieving a Single Row / Column From a Table
 
 If you just need to retrieve a single row from a database table, you may use the ``Eloquentify\Query` `first` method. This method will return a single object:
 
