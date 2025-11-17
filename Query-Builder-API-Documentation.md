@@ -65,7 +65,9 @@ You may not always want to select all columns from a database table. Using the `
 ```JS
 import {Query} from "eloquentify";
 
-const users = await Query.from('users').select('name', Query.raw('email as user_email'))).get();
+const users = await Query.from('users')
+        .select('name', Query.raw('email as user_email')))
+        .get();
 ```
 
 The `distinct` method allows you to force the query to return distinct results:
@@ -80,4 +82,19 @@ If you already have a query builder instance and you wish to add a column to its
 const query = Query.select('name');
 
 const users = await query.select('age')->get();
+```
+
+
+***
+
+# Raw Expressions
+
+Sometimes you may need to insert an arbitrary string into a query. To create a raw string expression, you may use the static `raw` method provided by `Eloquentify\Query`:
+
+```JS
+const users = await Query.from('users')
+        .select(Query.raw('count(*) as user_count, status'), 'id')
+        .where('status', '<>', 1)
+        .groupBy('status')
+        .get();
 ```
