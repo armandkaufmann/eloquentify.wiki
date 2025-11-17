@@ -114,3 +114,25 @@ const orders = await Query.from('orders')
         .selectRaw('price * ? as price_with_tax', [1.0825])
         .get();
 ```
+
+### `whereRaw / orWhereRaw`
+
+The `whereRaw` and `orWhereRaw` methods can be used to inject a raw "where" clause into your query. These methods accept an optional array of bindings as their second argument:
+
+```JS
+const orders = await Query.from('orders')
+        .whereRaw('price > IF(state = "TX", ?, 100)', [200])
+        .get();
+```
+
+### `havingRaw / orHavingRaw`
+
+The `havingRaw` and `orHavingRaw` methods may be used to provide a raw string as the value of the "having" clause. These methods accept an optional array of bindings as their second argument:
+
+```JS
+const orders = await Query.from('orders')
+        .select('department', Query.raw('SUM(price) as total_sales'))
+        .groupBy('department')
+        .havingRaw('SUM(price) > ?', [2500])
+        .get();
+```
