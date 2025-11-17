@@ -223,7 +223,7 @@ For convenience, if you want to verify that a column is `=` to a given value, yo
 const users = await Query.from('users').where('votes', 100).get()
 ```
 
-As previously mentioned, you may use any operator that is supported by your database system:
+As previously mentioned, you may use any operator that is supported by SQLite:
 
 ```JS
 const users = await Query.from('users')
