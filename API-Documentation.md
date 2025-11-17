@@ -29,3 +29,9 @@ const users = await Query.from('users').first();
 
 return user.email;
 ```
+
+To retrieve a single row by its `id` column value, use the `find` method:
+
+```JS
+const user = await Query.from('users').find(3);
+```
