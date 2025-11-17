@@ -136,3 +136,13 @@ const orders = await Query.from('orders')
         .havingRaw('SUM(price) > ?', [2500])
         .get();
 ```
+
+### `orderByRaw`
+
+The `orderByRaw` method may be used to provide a raw string as the value of the "order by" clause:
+
+```JS
+const orders = await Query.from('orders')
+        .orderByRaw('updated_at - created_at DESC')
+        .get();
+```
