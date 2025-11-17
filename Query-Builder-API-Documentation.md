@@ -146,3 +146,95 @@ const orders = await Query.from('orders')
         .orderByRaw('updated_at - created_at DESC')
         .get();
 ```
+
+### `groupByRaw`
+
+The `groupByRaw` method may be used to provide a raw string as the value of the `group by` clause:
+
+```JS
+const orders = await Query.from('orders')
+        .select('city', 'state')
+        .groupByRaw('city, state')
+        .get();
+```
+
+
+***
+
+# Joins
+
+### Inner Join Clause
+
+The query builder may also be used to add join clauses to your queries. To perform a basic "inner join", you may use the `join` method on a query builder instance. The first argument passed to the `join` method is the name of the table you need to join to, while the remaining arguments specify the column constraints for the join. You may even join multiple tables in a single query:
+
+```JS
+import {Query} from "eloquentify";
+
+const users = await Query.from('users')
+        .join('contacts', 'users.id', '=', 'contacts.user_id')
+        .join('orders', 'users.id', '=', 'orders.user_id')
+        .select('users.*', 'contacts.phone', 'orders.price')
+        .get();
+```
+
+### Left Join Clause / Right Join Clause
+
+> ℹ️ SQLite does not support Right joins, so it probably won't be added in this package until it supports more than SQLite databases
+
+If you would like to perform a "left join" instead of an "inner join", use the `leftJoin` method. This method has the same signature as the join method:
+
+```JS
+const users = await Query.from('users')
+        .leftJoin('posts', 'users.id', '=', 'posts.user_id')
+        .get();
+```
+
+### Cross Join Clause
+
+You may use the `crossJoin` method to perform a "cross join". Cross joins generate a cartesian product between the first table and the joined table:
+
+```JS
+const sizes = await Query.from('sizes')
+        .crossJoin('colors')
+        .get();
+```
+
+
+***
+
+# Basic Where Clauses
+
+## Where Clauses
+
+You may use the query builder's `where` method to add "where" clauses to the query. The most basic call to the `where` method requires three arguments. The first argument is the name of the column. The second argument is an operator, which can be any of the database's supported operators. The third argument is the value to compare against the column's value.
+
+For example, the following query retrieves users where the value of the `votes` column is equal to `100` and the value of the `age` column is greater than `35`:
+
+```JS
+const users = await Query.from('users')
+        .where('votes', '=', 100)
+        .where('age', '>' 35)
+        .get();
+```
+
+For convenience, if you want to verify that a column is `=` to a given value, you may pass the value as the second argument to the where method. Eloquentify will assume you would like to use the `=` operator:
+
+```JS
+const users = await Query.from('users').where('votes', 100).get()
+```
+
+As previously mentioned, you may use any operator that is supported by your database system:
+
+```JS
+const users = await Query.from('users')
+        .where('votes', '>=', 100)
+        .get();
+
+const users = await Query.from('users')
+        .where('votes', '<>', 100)
+        .get();
+
+const users = await Query.from('users')
+        .where('name', 'like', 'T%')
+        .get();
+```
