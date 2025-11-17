@@ -19,3 +19,13 @@ const users = await Query.from('users').get();
 
 users.map((user) => console.log(user.name))
 ```
+
+## Retrieving a Single Row / Column From a Table
+
+If you just need to retrieve a single row from a database table, you may use the ``Eloquentify\Query` `first` method. This method will return a single object:
+
+```JS
+const users = await Query.from('users').first();
+
+return user.email;
+```
