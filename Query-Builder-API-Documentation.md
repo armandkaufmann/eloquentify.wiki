@@ -238,3 +238,36 @@ const users = await Query.from('users')
         .where('name', 'like', 'T%')
         .get();
 ```
+
+## Or Where Clauses
+
+When chaining together calls to the query builder's `where` method, the "where" clauses will be joined together using the `and` operator. However, you may use the `orWhere` method to join a clause to the query using the `or` operator. The `orWhere` method accepts the same arguments as the `where` method:
+
+```JS
+const users = await Query.from('users')
+        .where('votes', '>', 100)
+        .orWhere('name', 'John')
+        .get();
+```
+
+If you need to group an "or" condition within parentheses, you may pass a callback as the first argument to the `orWhere` method:
+
+```JS
+import {Query} from "eloquentify";
+
+const users = await Query.from('users')
+        .where('votes', '>', 100)
+        .orWhere((query) => {
+            query.where('name', 'Abigail')
+                .where('votes', '>', 50);
+            })
+        .get();
+```
+
+The example above will produce the following SQL:
+
+```SQL
+SELECT * FROM users WHERE votes > 100 OR (name = 'Abigail' and votes > 50)
+```
+
+> ℹ️ You should always group `orWhere` calls in order to avoid unexpected behavior when global scopes are applied.
