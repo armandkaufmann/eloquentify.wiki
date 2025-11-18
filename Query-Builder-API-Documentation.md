@@ -271,3 +271,78 @@ SELECT * FROM users WHERE votes > 100 OR (name = 'Abigail' and votes > 50)
 ```
 
 > ℹ️ You should always group `orWhere` calls in order to avoid unexpected behavior when global scopes are applied.
+
+## Where Any / All / None Clauses
+
+Sometimes you may need to apply the same query constraints to multiple columns. For example, you may want to retrieve all records where any columns in a given list are `LIKE` a given value. You may accomplish this using the `whereAny` method:
+
+```JS
+const users = await Query.from('users')
+        .where('active', true)
+        .whereAny([
+            'name',
+            'email',
+            'phone',
+        ], 'LIKE', 'Example%')
+        .get();
+```
+
+The query above will result in the following SQL:
+
+```SQL
+SELECT *
+FROM users
+WHERE active = true AND (
+    name LIKE 'Example%' OR
+    email LIKE 'Example%' OR
+    phone LIKE 'Example%'
+)
+```
+
+Similarly, the `whereAll` method may be used to retrieve records where all of the given columns match a given constraint:
+
+```JS
+const posts = await Query.from('posts')
+        .where('published', true)
+        .whereAll([
+            'title',
+            'content',
+        ], 'LIKE', '%Eloquentify%')
+        .get();
+```
+
+The query above will result in the following SQL:
+
+```SQL
+SELECT *
+FROM posts
+WHERE published = true AND (
+    title LIKE '%Eloquentify%' AND
+    content LIKE '%Eloquentify%'
+)
+```
+
+The `whereNone` method may be used to retrieve records where none of the given columns match a given constraint:
+
+```JS
+const posts = await Query.from('posts')
+        .where('published', true)
+        .whereNone([
+            'title',
+            'lyrics',
+            'tags',
+        ], 'LIKE', '%explicit%')
+        .get();
+```
+
+The query above will result in the following SQL:
+
+```SQL
+SELECT *
+FROM albums
+WHERE published = true AND NOT (
+    title LIKE '%explicit%' OR
+    lyrics LIKE '%explicit%' OR
+    tags LIKE '%explicit%'
+)
+```
