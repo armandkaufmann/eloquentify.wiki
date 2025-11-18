@@ -424,9 +424,7 @@ const users = await Query.from('users')
 ```
 
 
-***
-
-# Logical Grouping
+## Logical Grouping
 
 Sometimes you may need to group several "where" clauses within parentheses in order to achieve your query's desired logical grouping. In fact, you should generally always group calls to the `orWhere` method in parentheses in order to avoid unexpected query behavior. To accomplish this, you may pass a closure to the `where` method:
 
