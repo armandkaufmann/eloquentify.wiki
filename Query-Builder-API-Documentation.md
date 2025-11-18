@@ -445,3 +445,45 @@ select * from users where name = 'John' and (votes > 100 or title = 'Admin')
 ```
 
 > ℹ️ You should always group `orWhere` calls in order to avoid unexpected behavior when global scopes are applied.
+
+
+***
+
+# Advanced Where Clauses
+
+## Where Exists Clauses
+
+The `whereExists` method allows you to write "where exists" SQL clauses. The `whereExists` method accepts a closure which will receive a query builder instance, allowing you to define the query that should be placed inside of the "exists" clause:
+
+```JS
+const users = await Query.from('users')
+        .whereExists((query) => {
+            query.select(Query.raw(1))
+                .from('orders')
+                .whereColumn('orders.user_id', 'user.id');
+            })
+        .get();
+```
+
+Alternatively, you may provide a query object to the `whereExists` method instead of a closure:
+
+```JS
+const orders = Query.from('orders')
+        .select(Query.raw(1))
+        .whereColumn('orders.user_id', 'users.id');
+
+const users = await Query.from('users')
+        .whereExists(orders)
+        .get();
+```
+
+Both of the examples above will produce the following SQL:
+
+```SQL
+select * from users
+where exists (
+    select 1
+    from orders
+    where orders.user_id = users.id
+)
+```
