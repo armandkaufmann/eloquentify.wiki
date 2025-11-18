@@ -346,3 +346,83 @@ WHERE published = true AND NOT (
     tags LIKE '%explicit%'
 )
 ```
+
+## Additional Where Clauses
+
+### whereIn / whereNotIn / orWhereIn / orWhereNotIn
+
+The `whereIn` method verifies that a given column's value is contained within the given array:
+
+```JS
+const users = await Query.from('users')
+        .whereIn('id', [1,2,3])
+        .get();
+```
+
+The `whereNotIn` method verifies that the given column's value is not contained in the given array:
+
+```JS
+const users = await Query.from('users')
+        .whereNotIn('id', [1,2,3])
+        .get();
+```
+
+### whereBetween / orWhereBetween
+
+The `whereBetween` method verifies that a column's value is between two values:
+
+```JS
+const users = await Query.from('users')
+        .whereBetween('votes', [1, 100])
+        .get();
+```
+
+### whereNotBetween / orWhereNotBetween
+
+The `whereNotBetween` method verifies that a column's value lies outside of two values:
+
+```JS
+const users = await Query.from('users')
+        .whereNotBetween('votes', [1, 100])
+        .get();
+```
+
+### whereBetweenColumns / whereNotBetweenColumns / orWhereBetweenColumns / orWhereNotBetweenColumns
+
+The `whereBetweenColumns` method verifies that a column's value is between the two values of two columns in the same table row:
+
+```JS
+const users = await Query.from('users')
+        .whereBetweenColumns('weight', ['minimum_allowed_weight', 'maximum_allowed_weight'])
+        .get();
+```
+
+The `whereNotBetweenColumns` method verifies that a column's value lies outside the two values of two columns in the same table row:
+
+```JS
+const users = await Query.from('users')
+        .whereNotBetweenColumns('weight', ['minimum_allowed_weight', 'maximum_allowed_weight'])
+        .get();
+```
+
+### whereColumn / orWhereColumn
+
+The `whereColumn` method may be used to verify that two columns are equal:
+
+```JS
+const users = await Query.from('users')
+        .whereColumn('first_name', 'last_name')
+        .get();
+```
+
+You may also pass a comparison operator to the `whereColumn` method:
+
+```JS
+const users = await Query.from('users')
+        .whereColumn('updated_at', '>', 'created_at')
+        .get();
+```
+
+
+***
+
