@@ -426,3 +426,24 @@ const users = await Query.from('users')
 
 ***
 
+# Logical Grouping
+
+Sometimes you may need to group several "where" clauses within parentheses in order to achieve your query's desired logical grouping. In fact, you should generally always group calls to the `orWhere` method in parentheses in order to avoid unexpected query behavior. To accomplish this, you may pass a closure to the `where` method:
+
+```JS
+const users = await Query.from('users')
+        .where('name', '=', 'John')
+        .where((query) => {
+            query.where('votes', '>', 100)
+                .orWhere('title', '=', 'Admin');
+            })
+        .get();
+```
+
+As you can see, passing a closure into the `where` method instructs the query builder to begin a constraint group. The closure will receive a query builder instance which you can use to set the constraints that should be contained within the parenthesis group. The example above will produce the following SQL:
+
+```SQL
+select * from users where name = 'John' and (votes > 100 or title = 'Admin')
+```
+
+> ℹ️ You should always group `orWhere` calls in order to avoid unexpected behavior when global scopes are applied.
