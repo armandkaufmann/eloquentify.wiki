@@ -588,13 +588,13 @@ The `when` method only executes the given closure when the first argument is `tr
 
 You may pass another closure as the third argument to the `when` method. This closure will only execute if the first argument evaluates as `false`. To illustrate how this feature may be used, we will use it to configure the default ordering of a query:
 
-```JS
+```TS
 const sortByVotes = false // from a request: could be true
 
 const users = await Query.from('users')
-        .when(sortByVotes, (query, sortByVotesArg) => {
+        .when(sortByVotes, (Query: query, bool: sortByVotes) => {
             query.orderBy('votes');
-        }, (query, sortByVotesArg) => {
+        }, (Query: query, bool: sortByVotesArg) => {
             query.orderBy('name')
         })
         .get();
