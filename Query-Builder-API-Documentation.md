@@ -587,3 +587,15 @@ const users = await Query.from('users')
 The `when` method only executes the given closure when the first argument is `true`. If the first argument is `false`, the closure will not be executed. So, in the example above, the closure given to the `when` method will only be invoked if the `role` field is present on the incoming request and evaluates to `true`.
 
 You may pass another closure as the third argument to the `when` method. This closure will only execute if the first argument evaluates as `false`. To illustrate how this feature may be used, we will use it to configure the default ordering of a query:
+
+```JS
+const sortByVotes = false // from a request: could be true
+
+const users = await Query.from('users')
+        .when(sortByVotes, (query, sortByVotesArg) => {
+            query.orderBy('votes');
+        }, (query, sortByVotesArg) => {
+            query.orderBy('name')
+        })
+        .get();
+```
