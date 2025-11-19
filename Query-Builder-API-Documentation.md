@@ -553,3 +553,5 @@ const users = await Query.from('users')
         .having('account_id', '>', 100)
         .get();
 ```
+
+To build more advanced `having` statements, see the [havingRaw](https://github.com/armandkaufmann/eloquentify/wiki/Query-Builder-API-Documentation#havingraw--orhavingraw) method.
