@@ -487,3 +487,37 @@ where exists (
     where orders.user_id = users.id
 )
 ```
+
+
+***
+
+# Ordering, Grouping, Limit and Offset
+
+## Ordering
+
+### The `orderBy` Method
+
+The `orderBy` method allows you to sort the results of the query by a given column. The first argument accepted by the `orderBy` method should be the column you wish to sort by, while the second argument determines the direction of the sort and may be either `asc` or `desc`:
+
+```JS
+const users = await Query.from('users')
+        .orderBy('name', 'desc')
+        .get();
+```
+
+To sort by multiple columns, you may simply invoke `orderBy` as many times as necessary:
+
+```JS
+const users = await Query.from('users')
+        .orderBy('name', 'DESC')
+        .orderBy('email', 'ASC')
+        .get();
+```
+
+The sort direction is optional, and is ascending by default. If you want to sort in descending order, you can specify the second parameter for the `orderBy` method, or just use `orderByDesc`:
+
+```JS
+const users = await Query.from('users')
+        .orderByDesc('verified_at')
+        .get();
+```
