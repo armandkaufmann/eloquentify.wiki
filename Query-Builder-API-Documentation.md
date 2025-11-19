@@ -521,3 +521,35 @@ const users = await Query.from('users')
         .orderByDesc('verified_at')
         .get();
 ```
+
+## Grouping
+
+### The `groupBy` and `having` Methods
+
+As you might expect, the `groupBy` and `having` methods may be used to group the query results. The `having` method's signature is similar to that of the `where` method:
+
+```JS
+const users = await Query.from('users')
+        .groupBy('account_id')
+        .having('account_id', '>', 100)
+        .get();
+```
+
+You can use the `havingBetween` method to filter the results within a given range:
+
+```JS
+const report = await Query.from('orders')
+        .selectRaw('count(id) as number_of_orders, customer_id')
+        .groupBy('customer_id')
+        .havingBetween('number_of_orders', [5, 15])
+        .get();
+```
+
+You may pass multiple arguments to the `groupBy` method to group by multiple columns:
+
+```JS
+const users = await Query.from('users')
+        .groupBy('first_name', 'status')
+        .having('account_id', '>', 100)
+        .get();
+```
