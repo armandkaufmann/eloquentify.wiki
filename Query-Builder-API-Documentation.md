@@ -555,3 +555,35 @@ const users = await Query.from('users')
 ```
 
 To build more advanced `having` statements, see the [havingRaw](https://github.com/armandkaufmann/eloquentify/wiki/Query-Builder-API-Documentation#havingraw--orhavingraw) method.
+
+## Limit and Offset
+
+You may use the `limit` and `offset` methods to limit the number of results returned from the query or to skip a given number of results in the query:
+
+```JS
+const users = await Query.from('users')
+        .offset(10)
+        .limit(5)
+        .get();
+```
+
+
+***
+
+# Conditional Clauses
+
+Sometimes you may want certain query clauses to apply to a query based on another condition. For instance, you may only want to apply a `where` statement if a given input value is present. You may accomplish this using the `when` method:
+
+```JS
+const role = 'sales' // from a request: could be an empty string ''
+
+const users = await Query.from('users')
+        .when(role, (query) => {
+            query.where('role_id', role);
+        })
+        .get();
+```
+
+The `when` method only executes the given closure when the first argument is `true`. If the first argument is `false`, the closure will not be executed. So, in the example above, the closure given to the `when` method will only be invoked if the `role` field is present on the incoming request and evaluates to `true`.
+
+You may pass another closure as the third argument to the `when` method. This closure will only execute if the first argument evaluates as `false`. To illustrate how this feature may be used, we will use it to configure the default ordering of a query:
