@@ -626,3 +626,29 @@ await Query.from('users')
         votes: 0
     });
 ```
+
+
+***
+
+# Update Statements
+
+In addition to inserting records into the database, the query builder can also update existing records using the `update` method. The `update` method, like the `insert` method, accepts an array of column and value pairs indicating the columns to be updated. The `update` method returns the number of affected rows. You may constrain the `update` query using `where` clauses:
+
+```JS
+const affected = await Query.from('users')
+        .where('id', 1)
+        .update({votes: 1});
+```
+
+
+***
+
+# Delete Statements
+
+The query builder's `delete` method may be used to delete records from the table. The `delete` method returns the number of affected rows. You may constrain delete statements by adding "where" clauses before calling the `delete` method:
+
+```JS
+const deleted = Query.from('users').delete();
+
+const deleted = Query.from('users').where('votes', '>', 100).delete();
+```
