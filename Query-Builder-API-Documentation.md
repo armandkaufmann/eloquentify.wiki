@@ -599,3 +599,30 @@ const users = await Query.from('users')
         })
         .get();
 ```
+
+
+***
+
+# Insert Statements
+
+The query builder also provides an `insert` method that may be used to insert records into the database table. The `insert` method accepts an object keyed by column names, and values:
+
+```JS
+await Query.from('users')
+    .insert({
+        email: 'kayla@example.com',
+        votes: 0
+    });
+```
+
+## Auto-Incrementing IDs
+
+If the table has an auto-incrementing id, use the `insertGetId` method to insert a record and then retrieve the ID:
+
+```JS
+await Query.from('users')
+    .insertGetId({
+        email: 'john@example.com',
+        votes: 0
+    });
+```
