@@ -38,7 +38,7 @@ const user = await Query.from('users').find(3);
 
 ## Aggregates
 
-The query builder also provides a variety of methods for retrieving aggregate values like `count`, `max`, `min`, `avg`, and `sum`. You may call any of these methods after constructing your query:
+The query builder also provides a variety of methods for retrieving aggregate values like `count`, `max`, `min`, `avg`, `average` and `sum`. You may call any of these methods after constructing your query:
 
 ```JS
 import {Query} from "eloquentify";
@@ -52,6 +52,12 @@ Of course, you may combine these methods with other clauses to fine-tune how you
 
 ```JS
 const price = await Query.from('orders').where('finalized', 1).avg('price');
+```
+
+You can also use `Query.Raw()` with aggregate functions:
+
+```JS
+const usersNameLength = await Query.from('users').average(Query.raw('LENGTH(name)'));
 ```
 
 ***
@@ -81,7 +87,7 @@ If you already have a query builder instance and you wish to add a column to its
 ```JS
 const query = Query.select('name');
 
-const users = await query.select('age')->get();
+const users = await query.select('age').get();
 ```
 
 
