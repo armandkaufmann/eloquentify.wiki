@@ -64,6 +64,20 @@ You can also use `Query.Raw()` with aggregate functions:
 const usersNameLength = await Query.from('users').average(Query.raw('LENGTH(name)'));
 ```
 
+### Determining if Records Exist
+
+Instead of using the `count` method to determine if any records exist that match your query's constraints, you may use the `exists` and `doesntExist` methods:
+
+```JS
+if (Query.table('orders').where('finalized', 1).exists()) {
+    // ...
+}
+
+if (Query.table('orders').where('finalized', 1).doesntExist()) {
+    // ...
+}
+```
+
 ***
 
 # Select Statements
